@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>潮流選物購物網 - 學生專屬</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7f5;
+      margin: 0;
+      color: #1a1a1a;
+      transition: all 0.3s ease;
+    }
+    header {
+      background-color: #355c4c;
+      color: white;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    nav {
+      background-color: #2d4b3d;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.8rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #a9d7b5;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1600&q=80') center/cover;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .product {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+    }
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 1rem;
+    }
+    .add-to-cart, .remove-from-cart {
+      background-color: #355c4c;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 0.5rem;
+    }
+    .add-to-cart:hover, .remove-from-cart:hover {
+      background-color: #274738;
+    }
+    #cart {
+      background: #e8f0ec;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+    footer {
+      background-color: #355c4c;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    /* 模擬付款視窗 */
+    #payment-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .payment-box {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .payment-box input {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 1rem;
+    }
+    /* 付款成功動畫 */
+    #success-page {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      animation: fadeIn 0.8s ease;
+    }
+    .checkmark {
+      font-size: 4rem;
+      color: #355c4c;
+      animation: pop 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes pop {
+      0% {transform: scale(0);}
+      80% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>潮流選物購物網 🛍️</h1>
+    <p>學生專屬優惠・墨綠潮流風格</p>
+  </header>
+
+  <nav>
+    <a href="#" id="home-link">🏠 主頁面</a>
+    <a href="#" id="shop-link">🛍 商品</a>
+    <a href="#" id="contact-link">📞 聯繫方式</a>
+  </nav>
+
+  <div id="home" class="hero">「敢穿・敢秀・敢潮」 讓你走在校園的風格尖端！</div>
+
+  <div class="container" id="shop" style="display:none;">
+    <h2>🔥 潮流服飾精選</h2>
+    <div class="products" id="product-list"></div>
+
+    <div id="cart">
+      <h2>🛒 我的購物車</h2>
+      <ul id="cart-items"></ul>
+      <p id="total"></p>
+      <input type="text" id="discount" placeholder="輸入折扣碼（例：STUDENT10）">
+      <button id="checkout-btn">模擬付款結帳</button>
+    </div>
+  </div>
+
+  <div class="container" id="contact" style="display:none;">
+    <h2>📞 聯繫我們</h2>
+    <p>有任何問題或合作洽談，歡迎聯繫我們：</p>
+    <p>📧 Email：support@trendshop.tw</p>
+    <p>📱 Instagram：@trendshop_tw</p>
+    <p>🏫 地址：台北市中正區潮流大道88號</p>
+  </div>
+
+  <div id="payment-modal">
+    <div class="payment-box">
+      <h3>💳 模擬付款頁面</h3>
+      <input type="text" placeholder="持卡人姓名">
+      <input type="text" maxlength="16" placeholder="信用卡號">
+      <input type="text" placeholder="到期日 (MM/YY)">
+      <input type="text" maxlength="3" placeholder="安全碼 (CVV)">
+      <button id="pay-btn">確認付款</button>
+    </div>
+  </div>
+
+  <div id="success-page">
+    <div class="checkmark">✅</div>
+    <h2>付款成功！感謝您的購買 🎉</h2>
+    <p>商品將於 3-5 個工作天內出貨。</p>
+  </div>
+
+  <footer>
+    <p>© 2025 潮流選物購物網 | 學生專屬購物體驗</p>
+  </footer>
+
+  <script>
+    // 商品資料
+    const products = [
+      { id: 1, name: '復古大學T', price: 890, image: 'https://images.unsplash.com/photo-1618354765628-739dcbf548e0?auto=format&fit=crop&w=800&q=60', desc: '復古經典剪裁，輕鬆搭出校園潮流感。' },
+      { id: 2, name: '街頭球鞋', price: 1890, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=60', desc: '舒適耐穿，行走間展現自信風格。' },
+      { id: 3, name: '墨綠帆布包', price: 590, image: 'https://images.unsplash.com/photo-1621605815971-71adf1fc5f5e?auto=format&fit=crop&w=800&q=60', desc: '簡約學院風，完美搭配日常穿搭。' },
+      { id: 4, name: '寬版帽T', price: 1090, image: 'https://images.unsplash.com/photo-1618354691417-8846b0de9e82?auto=format&fit=crop&w=800&q=60', desc: '潮感滿分，舒適又保暖。' },
+      { id: 5, name: '休閒長褲', price: 990, image: 'https://images.unsplash.com/photo-1587740896339-7e4a5b02f3d9?auto=format&fit=crop&w=800&q=60', desc: '自在行走，展現你的生活態度。' },
+      { id: 6, name: '街頭配件組', price: 450, image: 'https://images.unsplash.com/photo-1606813902794-6e9b3e8c8a7b?auto=format&fit=crop&w=800&q=60', desc: '飾品小物，畫龍點睛的時尚配件。' }
+    ];
+
+    const list = document.getElementById('product-list');
+    const cartItems = document.getElementById('cart-items');
+    const total = document.getElementById('total');
+    const modal = document.getElementById('payment-modal');
+    const successPage = document.getElementById('success-page');
+    let cart = [];
+
+    // 生成商品
+    products.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'product';
+      div.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <p><strong>NT$${p.price}</strong></p>
+          <button class="add-to-cart" data-id="${p.id}">加入購物車</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+
+    function renderCart() {
+      cartItems.innerHTML = '';
+      let sum = 0;
+      cart.forEach((item, index) => {
+        sum += item.price;
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} - NT$${item.price} <button class='remove-from-cart' data-index='${index}'>移除</button>`;
+        cartItems.appendChild(li);
+      });
+      total.textContent = `合計：NT$${sum}`;
+      document.querySelectorAll('.remove-from-cart').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const index = parseInt(e.target.dataset.index);
+          cart.splice(index, 1);
+          renderCart();
+        });
+      });
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('add-to-cart')) {
+        const id = parseInt(e.target.dataset.id);
+        const item = products.find(p => p.id === id);
+        cart.push(item);
+        renderCart();
+      }
+    });
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('購物車是空的喔！');
+        return;
+      }
+      const code = document.getElementById('discount').value.trim();
+      if (code === 'STUDENT10') {
+        alert('折扣碼成功！享 9 折優惠 🎉');
+        cart = cart.map(i => ({...i, price: i.price * 0.9}));
+        renderCart();
+      }
+      modal.style.display = 'flex';
+    });
+
+    document.getElementById('pay-btn').addEventListener('click', () => {
+      modal.style.display = 'none';
+      document.body.innerHTML = '';
+      document.body.appendChild(successPage);
+      successPage.style.display = 'block';
+    });
+
+    // 頁面切換
+    document.getElementById('home-link').addEventListener('click', () => {
+      document.getElementById('home').style.display = 'flex';
+      document.getElementById('shop').style.display = 'none';
+      document.getElementById('contact').style.display = 'none';
+      successPage.style.display = 'none';
+    });
+    document.getElementById('shop-link').addEventListener('click', () => {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('shop').style.display = 'block';
+      document.getElementById('contact').style.display = 'none';
+      successPage.style.display = 'none';
+    });
+    document.getElementById('contact-link').addEventListener('click', () => {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('shop').style.display = 'none';
+      document.getElementById('contact').style.display = 'block';
+      successPage.style.display = 'none';
+    });
+
+    window.addEventListener('click', e => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
